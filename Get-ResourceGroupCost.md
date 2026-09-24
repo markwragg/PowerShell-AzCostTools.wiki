@@ -8,7 +8,8 @@ Retrieves the Azure costs for one or more billing months for one or more resourc
 ```
 Get-ResourceGroupCost [[-ResourceGroupName] <String[]>] [[-BillingMonth] <DateTime>]
  [[-PreviousMonths] <Int32>] [[-SparkLineSize] <Int32>] [-ComparePrevious] [[-ComparePreviousOffset] <Int32>]
- [-ExcludeSparklines] [-Raw] [-ProgressAction <ActionPreference>] [<CommonParameters>]
+ [-ExcludeSparklines] [-Raw] [-EaSubscription] [[-EaSubscriptionKind] <String>]
+ [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -199,6 +200,37 @@ Aliases:
 Required: False
 Position: Named
 Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -EaSubscription
+Switch: Force use of alternative consumption collection script for Enterprise Agreement subscriptions.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -EaSubscriptionKind
+Specify the kind of Enterprise Agreement, modern or legacy.
+Default: modern.
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 6
+Default value: Modern
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
