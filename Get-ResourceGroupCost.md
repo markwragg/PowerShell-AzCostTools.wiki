@@ -6,10 +6,10 @@ Retrieves the Azure costs for one or more billing months for one or more resourc
 ## SYNTAX
 
 ```
-Get-ResourceGroupCost [[-ResourceGroupName] <String[]>] [[-BillingMonth] <DateTime>]
- [[-PreviousMonths] <Int32>] [[-SparkLineSize] <Int32>] [-ComparePrevious] [[-ComparePreviousOffset] <Int32>]
- [-ExcludeSparklines] [-Raw] [-EaSubscription] [[-EaSubscriptionKind] <String>]
- [-ProgressAction <ActionPreference>] [<CommonParameters>]
+Get-ResourceGroupCost [[-ResourceGroupName] <String[]>] [[-SubscriptionName] <String[]>]
+ [[-BillingMonth] <DateTime>] [[-PreviousMonths] <Int32>] [[-SparkLineSize] <Int32>] [-ComparePrevious]
+ [[-ComparePreviousOffset] <Int32>] [-ExcludeSparklines] [-Raw] [-EaSubscription]
+ [[-EaSubscriptionKind] <String>] [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -18,6 +18,11 @@ If you are interested to see how costs have changed since the previous month use
 that contain the cost data for the previous month and properties that calculate the cost difference.
 Specify multiple resource group names to
 return an object for each so that their costs can be compared against each other.
+When one or more resource group names are specified, each
+is queried directly (filtered server-side) rather than pulling every resource in the subscription and filtering locally, which is significantly
+faster.
+If no resource group name is specified every resource group in the billing data is discovered and returned instead, which requires an
+unfiltered pull.
 
 ## EXAMPLES
 
@@ -50,6 +55,15 @@ Returns costs for the current billing month for the specified Resource Group nam
 
 ### EXAMPLE 4
 ```
+Get-ResourceGroupCost -ResourceGroupName 'MyResourceGroup' -SubscriptionName 'MySubscriptionA','MySubscriptionB'
+```
+
+Description
+-----------
+Returns costs for the current billing month for the specified Resource Group name, queried within each of the specified subscriptions.
+
+### EXAMPLE 5
+```
 Get-ResourceGroupCost -BillingMonth 01/2024 -PreviousMonths 3
 ```
 
@@ -57,7 +71,7 @@ Description
 -----------
 Returns costs from October 2023 to January 2024 for every Resource Group found in the current Azure context's billing data.
 
-### EXAMPLE 5
+### EXAMPLE 6
 ```
 Get-ResourceGroupCost -BillingMonth 01/2024 -PreviousMonths 3 -ComparePrevious
 ```
@@ -67,7 +81,7 @@ Description
 Returns costs from October 2023 to January 2024 for every Resource Group found in the current Azure context's billing data and includes properties
 for comparing each month with the one prior.
 
-### EXAMPLE 6
+### EXAMPLE 7
 ```
 Get-ResourceGroupCost -BillingMonth 01/2024 -PreviousMonths 3 -ComparePrevious -ComparePreviousOffset 12
 ```
@@ -95,6 +109,22 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -SubscriptionName
+The name or name/s of the Subscription/s to query the Resource Group/s within.
+If not specified the current Azure context's subscription is used.
+
+```yaml
+Type: String[]
+Parameter Sets: (All)
+Aliases: Subscription
+
+Required: False
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -BillingMonth
 The billing month to query for cost data, specified as a \[datetime\] object.
 You can specify just month/year, e.g 10/2023.
@@ -106,7 +136,7 @@ Parameter Sets: (All)
 Aliases: Month
 
 Required: False
-Position: 2
+Position: 3
 Default value: (Get-Date)
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -122,7 +152,7 @@ Parameter Sets: (All)
 Aliases: PrevMonths
 
 Required: False
-Position: 3
+Position: 4
 Default value: 0
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -138,7 +168,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 4
+Position: 5
 Default value: 1
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -168,7 +198,7 @@ Parameter Sets: (All)
 Aliases: ComparePrevOffset
 
 Required: False
-Position: 5
+Position: 6
 Default value: 0
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -229,7 +259,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 6
+Position: 7
 Default value: Modern
 Accept pipeline input: False
 Accept wildcard characters: False
